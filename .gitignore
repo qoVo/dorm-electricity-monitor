@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars
+# 本地真实配置与密钥，不要提交
+wrangler.toml
+secrets.json
+.manual_trigger_token
+.api_token

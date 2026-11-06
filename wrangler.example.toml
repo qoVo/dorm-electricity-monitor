@@ -1,0 +1,30 @@
+# 复制为 wrangler.toml 后填写（wrangler.toml 已在 .gitignore 中，不会被提交）
+name = "dorm-electricity-monitor"
+main = "index.js"
+compatibility_date = "2026-11-03"
+# 绑定自定义域名后可改为 false，只允许通过自己的域名访问
+workers_dev = true
+
+# 绑定自定义域名（域名需托管在同一个 Cloudflare 账号下）
+# routes = [
+#   { pattern = "power.example.com", custom_domain = true },
+# ]
+
+[triggers]
+# Cloudflare Cron 使用 UTC；"0 13 * * *" 即北京时间每天 21:00
+crons = ["0 13 * * *"]
+
+[[kv_namespaces]]
+binding = "ELECTRICITY_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+# 低电量阈值（度），低于此值才推送
+LOW_BALANCE_THRESHOLD = "20"
+# 无论电量多少每天都推送的房间名（与查询接口返回的房间名一致）
+ALWAYS_NOTIFY_ROOMS_JSON = '["1A101"]'
+QUERY_DELAY_MS = "300"
+PUSH_DELAY_MS = "1000"
+LOG_TIME_ZONE = "Asia/Shanghai"
+# /api/balance 缓存秒数，缓存期内不会重复请求学校接口
+API_CACHE_SECONDS = "600"
